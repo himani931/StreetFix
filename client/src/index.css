@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(0,255,255,.12), transparent 30%),
+    radial-gradient(circle at top right, rgba(59,130,246,.15), transparent 30%),
+    linear-gradient(to bottom, #020617, #000814);
+  color: white;
+  overflow-x: hidden;
+}
+
+.glass {
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.glow {
+  box-shadow:
+    0 0 20px rgba(34,211,238,.25),
+    0 0 60px rgba(34,211,238,.08);
+}
