@@ -6,18 +6,19 @@ import {
   TileLayer,
   Marker,
   Popup,
+  useMap,
   useMapEvents,
 } from "react-leaflet";
 import ReportIssueModal from "./ReportIssueModal";
+import useMapStore from "../../store/useMapStore";
 
-/* fix marker icons */
-delete L.Icon.Default.prototype._getIconUrl;
-
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl:
-    "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
-  iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
+/* red marker */
+const redIcon = new L.Icon({
+  iconUrl:
+    "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png",
   shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
 });
 
 function ClickHandler({ onPick }) {
@@ -26,6 +27,20 @@ function ClickHandler({ onPick }) {
       onPick(e.latlng);
     },
   });
+  return null;
+}
+
+function FlyToComplaint() {
+  const map = useMap();
+  const { focusComplaint } = useMapStore();
+
+  useEffect(() => {
+    if (!focusComplaint) return;
+
+    map.flyTo([focusComplaint.location.lat, focusComplaint.location.lng], 18, {
+      duration: 2,
+    });
+  }, [focusComplaint]);
 
   return null;
 }
@@ -36,15 +51,10 @@ export default function LiveMap() {
   const [position, setPosition] = useState(null);
 
   const fetchComplaints = async () => {
-    try {
-      const res = await axios.get(
-        `${import.meta.env.VITE_API_URL}/api/complaints`,
-      );
-
-      setComplaints(res.data.complaints);
-    } catch (err) {
-      console.log(err);
-    }
+    const res = await axios.get(
+      `${import.meta.env.VITE_API_URL}/api/complaints`,
+    );
+    setComplaints(res.data.complaints);
   };
 
   useEffect(() => {
@@ -60,10 +70,9 @@ export default function LiveMap() {
           scrollWheelZoom
           className="h-full w-full z-0"
         >
-          <TileLayer
-            attribution="&copy; OpenStreetMap"
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
+          <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+
+          <FlyToComplaint />
 
           <ClickHandler
             onPick={(latlng) => {
@@ -75,14 +84,24 @@ export default function LiveMap() {
           {complaints.map((item) => (
             <Marker
               key={item._id}
+              icon={redIcon}
               position={[item.location.lat, item.location.lng]}
             >
               <Popup>
-                <strong>{item.title}</strong>
-                <br />
-                {item.category}
-                <br />
-                {item.status}
+                <div className="w-[220px]">
+                  {item.image && (
+                    <img
+                      src={item.image}
+                      className="mb-2 h-28 w-full rounded-xl object-cover"
+                    />
+                  )}
+
+                  <strong>{item.title}</strong>
+                  <br />
+                  <span>{item.category}</span>
+                  <br />
+                  <span className="capitalize text-red-500">{item.status}</span>
+                </div>
               </Popup>
             </Marker>
           ))}

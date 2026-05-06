@@ -4,38 +4,28 @@ import generateToken from "../utils/generateToken.js";
 
 export const register = async (req, res) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password } = req.body;
 
-    const existing = await User.findOne({ email });
-
-    if (existing) {
-      return res.status(400).json({
-        success: false,
-        message: "Email already exists",
-      });
+    const exists = await User.findOne({ email });
+    if (exists) {
+      return res.status(400).json({ message: "User already exists" });
     }
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+    const hashed = await bcrypt.hash(password, 10);
 
     const user = await User.create({
       name,
       email,
-      password: hashedPassword,
-      role,
+      password: hashed,
     });
-
-    const token = generateToken(user._id);
 
     res.status(201).json({
       success: true,
-      token,
+      token: generateToken(user._id),
       user,
     });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
   }
 };
 
@@ -44,41 +34,56 @@ export const login = async (req, res) => {
     const { email, password } = req.body;
 
     const user = await User.findOne({ email });
-
-    if (!user || !user.password) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid credentials",
-      });
+    if (!user) {
+      return res.status(400).json({ message: "Invalid credentials" });
     }
 
     const ok = await bcrypt.compare(password, user.password);
-
     if (!ok) {
-      return res.status(400).json({
-        success: false,
-        message: "Invalid credentials",
-      });
+      return res.status(400).json({ message: "Invalid credentials" });
     }
-
-    const token = generateToken(user._id);
 
     res.json({
       success: true,
-      token,
+      token: generateToken(user._id),
       user,
     });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
   }
 };
 
 export const getMe = async (req, res) => {
-  res.json({
-    success: true,
-    user: req.user,
-  });
+  try {
+    const user = await User.findById(req.user._id).select("-password");
+
+    res.json({
+      success: true,
+      user,
+    });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+export const onboarding = async (req, res) => {
+  try {
+    const { role, ward, department } = req.body;
+
+    const user = await User.findById(req.user._id);
+
+    user.role = role || user.role;
+    user.ward = ward || "";
+    user.department = department || "";
+    user.isOnboarded = true;
+
+    await user.save();
+
+    res.json({
+      success: true,
+      user,
+    });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
 };

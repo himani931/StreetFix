@@ -9,25 +9,26 @@ export default function AuthSuccess() {
   const { setToken, fetchUser } = useAuthStore();
 
   useEffect(() => {
-    const login = async () => {
+    const run = async () => {
       const token = params.get("token");
 
       if (!token) {
-        navigate("/login");
+        navigate("/auth");
         return;
       }
 
       setToken(token);
+
       await fetchUser();
 
-      navigate("/onboarding");
+      navigate("/dashboard");
     };
 
-    login();
+    run();
   }, []);
 
   return (
-    <div className="grid min-h-screen place-items-center text-xl">
+    <div className="grid min-h-screen place-items-center text-white text-xl">
       Signing you in...
     </div>
   );
