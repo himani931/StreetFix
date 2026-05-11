@@ -6,29 +6,39 @@ export default function AuthSuccess() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
 
-  const { setToken, fetchUser } = useAuthStore();
+  const { setToken, setUser } = useAuthStore();
 
   useEffect(() => {
-    const run = async () => {
-      const token = params.get("token");
+    const token = params.get("token");
 
-      if (!token) {
-        navigate("/auth");
-        return;
-      }
+    if (!token) {
+      navigate("/auth");
+      return;
+    }
 
-      setToken(token);
+    localStorage.setItem("token", token);
+    setToken(token);
 
-      await fetchUser();
+    fetch("http://localhost:5000/api/auth/me", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((user) => {
+        setUser(user);
 
-      navigate("/dashboard");
-    };
-
-    run();
+        if (user.role === "admin" || user.role === "authority") {
+          navigate("/admin");
+        } else {
+          navigate("/dashboard");
+        }
+      })
+      .catch(() => navigate("/auth"));
   }, []);
 
   return (
-    <div className="grid min-h-screen place-items-center text-white text-xl">
+    <div className="grid min-h-screen place-items-center bg-slate-950 text-white text-2xl font-bold">
       Signing you in...
     </div>
   );

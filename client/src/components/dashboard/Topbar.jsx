@@ -11,11 +11,9 @@ export default function Topbar() {
           <Sparkles size={18} />
           Smart Civic Intelligence
         </div>
-
         <h2 className="text-3xl font-black">
           Welcome, {user?.name?.split(" ")[0] || "User"} 👋
         </h2>
-
         <p className="mt-1 text-slate-400">Monitor civic issues in real-time</p>
       </div>
 
@@ -23,12 +21,8 @@ export default function Topbar() {
         <button className="glass rounded-2xl p-4">
           <Bell />
         </button>
-
         <img
-          src={
-            user?.avatar ||
-            `https://ui-avatars.com/api/?name=${user?.name || "User"}`
-          }
+          src={`https://ui-avatars.com/api/?name=${user?.name || "User"}&background=06b6d4&color=fff`}
           className="h-14 w-14 rounded-2xl object-cover"
         />
       </div>

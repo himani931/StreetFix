@@ -1,25 +1,45 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../lib/axios";
 import L from "leaflet";
 import {
   MapContainer,
   TileLayer,
   Marker,
   Popup,
-  useMap,
+  Circle,
   useMapEvents,
 } from "react-leaflet";
 import ReportIssueModal from "./ReportIssueModal";
-import useMapStore from "../../store/useMapStore";
 
-/* red marker */
-const redIcon = new L.Icon({
-  iconUrl:
-    "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png",
-  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-});
+const createIcon = (color) =>
+  new L.Icon({
+    iconUrl: `https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-${color}.png`,
+    shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+  });
+
+const redIcon = createIcon("red");
+const orangeIcon = createIcon("orange");
+const yellowIcon = createIcon("yellow");
+
+function getIcon(severity) {
+  if (severity === "high") return redIcon;
+  if (severity === "medium") return orangeIcon;
+  return yellowIcon;
+}
+
+function getRadius(severity) {
+  if (severity === "high") return 120;
+  if (severity === "medium") return 80;
+  return 50;
+}
+
+function getColor(severity) {
+  if (severity === "high") return "#ef4444";
+  if (severity === "medium") return "#f97316";
+  return "#eab308";
+}
 
 function ClickHandler({ onPick }) {
   useMapEvents({
@@ -30,35 +50,22 @@ function ClickHandler({ onPick }) {
   return null;
 }
 
-function FlyToComplaint() {
-  const map = useMap();
-  const { focusComplaint } = useMapStore();
-
-  useEffect(() => {
-    if (!focusComplaint) return;
-
-    map.flyTo([focusComplaint.location.lat, focusComplaint.location.lng], 18, {
-      duration: 2,
-    });
-  }, [focusComplaint]);
-
-  return null;
-}
-
 export default function LiveMap() {
-  const [complaints, setComplaints] = useState([]);
+  const [reports, setReports] = useState([]);
   const [modal, setModal] = useState(false);
   const [position, setPosition] = useState(null);
 
-  const fetchComplaints = async () => {
-    const res = await axios.get(
-      `${import.meta.env.VITE_API_URL}/api/complaints`,
-    );
-    setComplaints(res.data.complaints);
+  const fetchReports = async () => {
+    try {
+      const res = await api.get("/api/reports");
+      setReports(res.data.reports || []);
+    } catch {
+      setReports([]);
+    }
   };
 
   useEffect(() => {
-    fetchComplaints();
+    fetchReports();
   }, []);
 
   return (
@@ -72,8 +79,6 @@ export default function LiveMap() {
         >
           <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
 
-          <FlyToComplaint />
-
           <ClickHandler
             onPick={(latlng) => {
               setPosition(latlng);
@@ -81,30 +86,45 @@ export default function LiveMap() {
             }}
           />
 
-          {complaints.map((item) => (
-            <Marker
-              key={item._id}
-              icon={redIcon}
-              position={[item.location.lat, item.location.lng]}
-            >
-              <Popup>
-                <div className="w-[220px]">
-                  {item.image && (
-                    <img
-                      src={item.image}
-                      className="mb-2 h-28 w-full rounded-xl object-cover"
-                    />
-                  )}
+          {reports.map((item) => {
+            const lat = item.location?.coordinates?.[1] || 28.6139;
+            const lng = item.location?.coordinates?.[0] || 77.209;
+            const severity = item.severity || "medium";
 
-                  <strong>{item.title}</strong>
-                  <br />
-                  <span>{item.category}</span>
-                  <br />
-                  <span className="capitalize text-red-500">{item.status}</span>
-                </div>
-              </Popup>
-            </Marker>
-          ))}
+            return (
+              <div key={item._id}>
+                <Circle
+                  center={[lat, lng]}
+                  radius={getRadius(severity)}
+                  pathOptions={{
+                    fillColor: getColor(severity),
+                    color: getColor(severity),
+                    fillOpacity: 0.2,
+                  }}
+                />
+
+                <Marker position={[lat, lng]} icon={getIcon(severity)}>
+                  <Popup>
+                    <div className="w-[220px]">
+                      <h3 className="font-bold text-lg">{item.title}</h3>
+
+                      <p className="capitalize mt-1">
+                        {item.category.replace("_", " ")}
+                      </p>
+
+                      <p className="capitalize mt-1 font-semibold">
+                        Priority: {severity}
+                      </p>
+
+                      <p className="capitalize mt-1 text-red-500">
+                        {item.status}
+                      </p>
+                    </div>
+                  </Popup>
+                </Marker>
+              </div>
+            );
+          })}
         </MapContainer>
       </div>
 
@@ -112,7 +132,7 @@ export default function LiveMap() {
         open={modal}
         onClose={() => setModal(false)}
         position={position}
-        refresh={fetchComplaints}
+        refresh={fetchReports}
       />
     </>
   );

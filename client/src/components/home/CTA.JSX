@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, MapPinned } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function CTA() {
   return (
@@ -9,9 +10,8 @@ export default function CTA() {
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="glass glow relative overflow-hidden rounded-[40px] px-8 py-16 text-center lg:px-20"
+          className="glass relative overflow-hidden rounded-[40px] px-8 py-16 text-center lg:px-20"
         >
-          {/* glow */}
           <div className="absolute left-10 top-10 h-48 w-48 rounded-full bg-cyan-400/10 blur-3xl" />
           <div className="absolute right-10 bottom-10 h-60 w-60 rounded-full bg-blue-500/10 blur-3xl" />
 
@@ -31,14 +31,19 @@ export default function CTA() {
             </p>
 
             <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <button className="flex items-center gap-2 rounded-2xl bg-cyan-400 px-8 py-4 font-semibold text-slate-950 transition hover:scale-105 hover:bg-cyan-300">
+              <Link
+                to="/auth"
+                className="flex items-center gap-2 rounded-2xl bg-cyan-400 px-8 py-4 font-semibold text-slate-950 transition hover:scale-105 hover:bg-cyan-300"
+              >
                 Report Issue
                 <ArrowRight size={18} />
-              </button>
-
-              <button className="glass rounded-2xl px-8 py-4 font-semibold hover:border-cyan-300/30">
+              </Link>
+              <Link
+                to="/dashboard"
+                className="glass rounded-2xl px-8 py-4 font-semibold hover:border-cyan-300/30"
+              >
                 View Live Map
-              </button>
+              </Link>
             </div>
           </div>
         </motion.div>

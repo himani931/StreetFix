@@ -5,7 +5,10 @@ export default function AnalyticsPanel() {
   const [stats, setStats] = useState(null);
 
   useEffect(() => {
-    api.get("/api/analytics").then((res) => setStats(res.data));
+    api
+      .get("/api/stats")
+      .then((res) => setStats(res.data))
+      .catch(() => {});
   }, []);
 
   if (!stats) return null;
@@ -23,16 +26,16 @@ export default function AnalyticsPanel() {
         </div>
 
         <div className="rounded-3xl bg-white/5 p-6">
-          <p className="text-slate-400">Overdue</p>
+          <p className="text-slate-400">Escalated</p>
           <h2 className="mt-2 text-4xl font-black text-red-300">
-            {stats.overdue}
+            {stats.escalated}
           </h2>
         </div>
 
         <div className="rounded-3xl bg-white/5 p-6">
-          <p className="text-slate-400">Ward Score</p>
+          <p className="text-slate-400">Resolved</p>
           <h2 className="mt-2 text-4xl font-black text-emerald-300">
-            {stats.wardScore}%
+            {stats.resolved}
           </h2>
         </div>
       </div>
