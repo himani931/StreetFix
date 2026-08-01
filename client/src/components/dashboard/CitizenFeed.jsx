@@ -6,9 +6,9 @@ export default function CitizenFeed() {
   const [data, setData] = useState([]);
 
   useEffect(() => {
-    api.get("/api/complaints").then((res) => {
-      setData(res.data.complaints.slice(0, 5));
-    });
+    api.get("/api/reports").then((res) => {
+      setData((res.data.reports || []).slice(0, 5));
+    }).catch(() => {});
   }, []);
 
   return (
@@ -22,7 +22,6 @@ export default function CitizenFeed() {
         {data.map((item) => (
           <div key={item._id} className="rounded-2xl bg-white/5 p-4">
             <p className="font-semibold">{item.title}</p>
-
             <p className="mt-1 text-sm capitalize text-slate-400">
               {item.status}
             </p>

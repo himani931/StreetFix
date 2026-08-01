@@ -8,14 +8,11 @@ export default function Footer() {
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-400/15">
             <MapPinned className="h-6 w-6 text-cyan-300" />
           </div>
-
           <div>
             <h3 className="text-lg font-bold">
-              Fix<span className="text-cyan-300">My</span>Street
+              Street<span className="text-cyan-300">Fix</span>
             </h3>
-            <p className="text-sm text-slate-400">
-              Civic Transparency Platform
-            </p>
+            <p className="text-sm text-slate-400">Civic Transparency Platform</p>
           </div>
         </div>
 
@@ -26,7 +23,7 @@ export default function Footer() {
           <a href="#">Contact</a>
         </div>
 
-        <p className="text-sm text-slate-500">© 2026 FixMyStreet</p>
+        <p className="text-sm text-slate-500">© 2026 StreetFix</p>
       </div>
     </footer>
   );

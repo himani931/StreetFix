@@ -1,19 +1,8 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Shield,
-  Clock,
-  MapPin,
-  AlertTriangle,
-  CheckCircle2,
-  Upload,
-  ChevronDown,
-  ChevronUp,
-  Loader2,
-  LogOut,
-  LayoutDashboard,
-  ClipboardList,
-  BarChart3,
+  Shield, Clock, MapPin, AlertTriangle, CheckCircle2, Upload, ChevronDown,
+  ChevronUp, Loader2, LogOut, LayoutDashboard, ClipboardList, BarChart3,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -55,32 +44,21 @@ export default function AdminPage() {
 
   useEffect(() => {
     fetchReports();
-    api
-      .get("/api/stats")
-      .then((res) => setStats(res.data))
-      .catch(() => {});
+    api.get("/api/stats").then((res) => setStats(res.data)).catch(() => {});
   }, []);
 
   const fetchReports = () => {
-    api
-      .get("/api/reports?limit=100")
-      .then((res) => {
-        setReports(res.data.reports || []);
-      })
-      .catch(() => {});
+    api.get("/api/reports?limit=100").then((res) => {
+      setReports(res.data.reports || []);
+    }).catch(() => {});
   };
 
-  const filtered =
-    filter === "all" ? reports : reports.filter((r) => r.status === filter);
+  const filtered = filter === "all" ? reports : reports.filter((r) => r.status === filter);
 
   const updateReport = async (id, status, afterImage, note) => {
     setUpdating(id);
     try {
-      await api.patch(`/api/reports/${id}/update`, {
-        status,
-        afterImage,
-        note,
-      });
+      await api.patch(`/api/reports/${id}/update`, { status, afterImage, note });
       toast.success(`Report updated to ${status}`);
       fetchReports();
       setExpanded(null);
@@ -117,17 +95,13 @@ export default function AdminPage() {
                 key={item.f}
                 onClick={() => setFilter(item.f)}
                 className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm transition ${
-                  filter === item.f
-                    ? "bg-cyan-400 text-black font-bold"
-                    : "text-slate-300 hover:bg-white/5"
+                  filter === item.f ? "bg-cyan-400 text-black font-bold" : "text-slate-300 hover:bg-white/5"
                 }`}
               >
                 <Icon size={16} />
                 {item.label}
                 <span className="ml-auto text-xs opacity-70">
-                  {item.f === "all"
-                    ? reports.length
-                    : reports.filter((r) => r.status === item.f).length}
+                  {item.f === "all" ? reports.length : reports.filter((r) => r.status === item.f).length}
                 </span>
               </button>
             );
@@ -135,10 +109,7 @@ export default function AdminPage() {
         </div>
         <div className="p-4">
           <button
-            onClick={() => {
-              logout();
-              navigate("/");
-            }}
+            onClick={() => { logout(); navigate("/"); }}
             className="flex w-full items-center gap-3 rounded-xl bg-red-500/15 px-4 py-3 text-red-300 text-sm"
           >
             <LogOut size={16} /> Logout
@@ -152,9 +123,7 @@ export default function AdminPage() {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h2 className="text-3xl font-black">Admin Dashboard</h2>
-            <p className="text-slate-400 text-sm mt-1">
-              Welcome, {user?.name || "Admin"} • Manage all civic reports
-            </p>
+            <p className="text-slate-400 text-sm mt-1">Welcome, {user?.name || "Admin"} • Manage all civic reports</p>
           </div>
         </div>
 
@@ -163,21 +132,9 @@ export default function AdminPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             {[
               { label: "Open", value: stats.open, color: "text-yellow-300" },
-              {
-                label: "In Progress",
-                value: stats.inProgress,
-                color: "text-blue-300",
-              },
-              {
-                label: "Escalated",
-                value: stats.escalated,
-                color: "text-red-300",
-              },
-              {
-                label: "Resolved",
-                value: stats.resolved,
-                color: "text-emerald-300",
-              },
+              { label: "In Progress", value: stats.inProgress, color: "text-blue-300" },
+              { label: "Escalated", value: stats.escalated, color: "text-red-300" },
+              { label: "Resolved", value: stats.resolved, color: "text-emerald-300" },
             ].map((s) => (
               <div key={s.label} className="glass rounded-2xl p-4 text-center">
                 <p className={`text-3xl font-black ${s.color}`}>{s.value}</p>
@@ -190,18 +147,14 @@ export default function AdminPage() {
         {/* Reports list */}
         <div className="space-y-3">
           {filtered.length === 0 && (
-            <p className="text-center text-slate-500 py-12">
-              No reports in this category
-            </p>
+            <p className="text-center text-slate-500 py-12">No reports in this category</p>
           )}
           {filtered.map((report) => (
             <ReportCard
               key={report._id}
               report={report}
               isOpen={expanded === report._id}
-              onToggle={() =>
-                setExpanded(expanded === report._id ? null : report._id)
-              }
+              onToggle={() => setExpanded(expanded === report._id ? null : report._id)}
               onUpdate={updateReport}
               updating={updating === report._id}
             />
@@ -224,9 +177,7 @@ function ReportCard({ report, isOpen, onToggle, onUpdate, updating }) {
     try {
       const fd = new FormData();
       fd.append("image", file);
-      const res = await api.post("/api/upload", fd, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
+      const res = await api.post("/api/upload", fd, { headers: { "Content-Type": "multipart/form-data" } });
       setAfterImage(res.data.url);
       toast.success("Image uploaded");
     } catch {
@@ -237,50 +188,29 @@ function ReportCard({ report, isOpen, onToggle, onUpdate, updating }) {
   };
 
   return (
-    <div
-      className={`rounded-2xl border ${STATUS_COLORS[report.status].split(" ")[2] || "border-white/10"} bg-white/[0.03] overflow-hidden`}
-    >
+    <div className={`rounded-2xl border ${STATUS_COLORS[report.status].split(" ")[2] || "border-white/10"} bg-white/[0.03] overflow-hidden`}>
       {/* Header */}
-      <button
-        onClick={onToggle}
-        className="w-full p-4 flex items-center gap-3 text-left"
-      >
-        <div
-          className={`shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase ${STATUS_COLORS[report.status]}`}
-        >
+      <button onClick={onToggle} className="w-full p-4 flex items-center gap-3 text-left">
+        <div className={`shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase ${STATUS_COLORS[report.status]}`}>
           {report.status?.replace("_", " ")}
         </div>
         <div className="flex-1 min-w-0">
           <h4 className="font-semibold text-sm truncate">{report.title}</h4>
           <p className="text-xs text-slate-400 mt-0.5">
-            {report.ward} •{" "}
-            <span className="capitalize">
-              {report.category?.replace("_", " ")}
-            </span>{" "}
-            • Reported {timeAgo(report.createdAt)}
-            {report.reportedBy?.name && (
-              <span> by {report.reportedBy.name}</span>
-            )}
+            {report.ward} • <span className="capitalize">{report.category?.replace("_", " ")}</span> • Reported {timeAgo(report.createdAt)}
+            {report.reportedBy?.name && <span> by {report.reportedBy.name}</span>}
           </p>
         </div>
         <div className="text-right shrink-0">
           <p className="text-xs text-slate-500">
             {report.resolvedAt ? (
-              <span className="text-emerald-400">
-                Solved in {timeDiff(report.createdAt, report.resolvedAt)}
-              </span>
+              <span className="text-emerald-400">Solved in {timeDiff(report.createdAt, report.resolvedAt)}</span>
             ) : (
-              <span className="text-orange-400">
-                Pending {timeDiff(report.createdAt, new Date())}
-              </span>
+              <span className="text-orange-400">Pending {timeDiff(report.createdAt, new Date())}</span>
             )}
           </p>
         </div>
-        {isOpen ? (
-          <ChevronUp size={16} className="text-slate-500" />
-        ) : (
-          <ChevronDown size={16} className="text-slate-500" />
-        )}
+        {isOpen ? <ChevronUp size={16} className="text-slate-500" /> : <ChevronDown size={16} className="text-slate-500" />}
       </button>
 
       {/* Expanded */}
@@ -309,26 +239,14 @@ function ReportCard({ report, isOpen, onToggle, onUpdate, updating }) {
               <div className="flex gap-4">
                 {report.beforeImage && (
                   <div>
-                    <p className="text-[10px] uppercase text-slate-500 mb-1">
-                      Before
-                    </p>
-                    <img
-                      src={report.beforeImage}
-                      className="h-32 w-48 object-cover rounded-xl"
-                      alt="before"
-                    />
+                    <p className="text-[10px] uppercase text-slate-500 mb-1">Before</p>
+                    <img src={report.beforeImage} className="h-32 w-48 object-cover rounded-xl" alt="before" />
                   </div>
                 )}
                 {report.afterImage && (
                   <div>
-                    <p className="text-[10px] uppercase text-slate-500 mb-1">
-                      After (Fixed)
-                    </p>
-                    <img
-                      src={report.afterImage}
-                      className="h-32 w-48 object-cover rounded-xl"
-                      alt="after"
-                    />
+                    <p className="text-[10px] uppercase text-slate-500 mb-1">After (Fixed)</p>
+                    <img src={report.afterImage} className="h-32 w-48 object-cover rounded-xl" alt="after" />
                   </div>
                 )}
               </div>
@@ -336,17 +254,13 @@ function ReportCard({ report, isOpen, onToggle, onUpdate, updating }) {
               {/* Timeline */}
               {report.timeline?.length > 0 && (
                 <div>
-                  <p className="text-[10px] uppercase text-slate-500 mb-2">
-                    Timeline
-                  </p>
+                  <p className="text-[10px] uppercase text-slate-500 mb-2">Timeline</p>
                   <div className="space-y-1.5">
                     {report.timeline.map((t, i) => (
                       <div key={i} className="flex items-start gap-2 text-xs">
                         <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400 shrink-0" />
                         <span className="text-slate-300">{t.description}</span>
-                        <span className="text-slate-500 ml-auto shrink-0">
-                          {timeAgo(t.timestamp)}
-                        </span>
+                        <span className="text-slate-500 ml-auto shrink-0">{timeAgo(t.timestamp)}</span>
                       </div>
                     ))}
                   </div>
@@ -356,9 +270,7 @@ function ReportCard({ report, isOpen, onToggle, onUpdate, updating }) {
               {/* Admin Actions */}
               {report.status !== "resolved" && (
                 <div className="border-t border-white/10 pt-4 space-y-3">
-                  <p className="text-xs uppercase text-orange-300 font-bold">
-                    Admin Actions
-                  </p>
+                  <p className="text-xs uppercase text-orange-300 font-bold">Admin Actions</p>
 
                   {/* Status selector */}
                   <div className="flex gap-2 flex-wrap">
@@ -367,9 +279,7 @@ function ReportCard({ report, isOpen, onToggle, onUpdate, updating }) {
                         key={s}
                         onClick={() => setStatus(s)}
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition ${
-                          status === s
-                            ? "bg-cyan-400 text-black"
-                            : "bg-white/5 text-slate-300 hover:bg-white/10"
+                          status === s ? "bg-cyan-400 text-black" : "bg-white/5 text-slate-300 hover:bg-white/10"
                         }`}
                       >
                         {s.replace("_", " ")}
@@ -381,33 +291,17 @@ function ReportCard({ report, isOpen, onToggle, onUpdate, updating }) {
                   <div>
                     <label className="flex items-center gap-2 cursor-pointer rounded-xl bg-white/5 border border-dashed border-white/20 p-3 hover:bg-white/10 transition">
                       {uploading ? (
-                        <Loader2
-                          size={16}
-                          className="animate-spin text-cyan-300"
-                        />
+                        <Loader2 size={16} className="animate-spin text-cyan-300" />
                       ) : (
                         <Upload size={16} className="text-cyan-300" />
                       )}
                       <span className="text-xs text-slate-300">
-                        {afterImage
-                          ? "✓ Photo uploaded"
-                          : status === "resolved"
-                            ? "Upload fix verification photo (required)"
-                            : "Upload progress photo (optional)"}
+                        {afterImage ? "✓ Photo uploaded" : (status === "resolved" ? "Upload fix verification photo (required)" : "Upload progress photo (optional)")}
                       </span>
-                      <input
-                        hidden
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) => handleImageUpload(e.target.files[0])}
-                      />
+                      <input hidden type="file" accept="image/*" onChange={(e) => handleImageUpload(e.target.files[0])} />
                     </label>
                     {afterImage && (
-                      <img
-                        src={afterImage}
-                        className="mt-2 h-20 w-32 object-cover rounded-lg"
-                        alt="fix"
-                      />
+                      <img src={afterImage} className="mt-2 h-20 w-32 object-cover rounded-lg" alt="fix" />
                     )}
                   </div>
 
@@ -422,9 +316,7 @@ function ReportCard({ report, isOpen, onToggle, onUpdate, updating }) {
 
                   {/* Submit */}
                   <button
-                    onClick={() =>
-                      onUpdate(report._id, status, afterImage, note)
-                    }
+                    onClick={() => onUpdate(report._id, status, afterImage, note)}
                     disabled={updating || status === report.status}
                     className="flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-bold text-black transition hover:bg-cyan-300 disabled:opacity-40"
                   >

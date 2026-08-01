@@ -1,21 +1,17 @@
 {
   "name": "streetfix",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "FixMyStreet - Hyper-Local Governance Bridge",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "server": "npm start --prefix server",
+    "server:dev": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run server:dev\" \"npm run client\"",
+    "build": "npm run build --prefix client",
+    "install-all": "npm install && npm install --prefix server && npm install --prefix client",
+    "seed": "node server/seed.js"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/himani931/streetfix.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/himani931/streetfix/issues"
-  },
-  "homepage": "https://github.com/himani931/streetfix#readme"
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
 }

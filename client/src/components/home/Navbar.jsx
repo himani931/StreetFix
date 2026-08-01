@@ -6,7 +6,6 @@ import useAuthStore from "../../store/useAuthStore";
 export default function Navbar() {
   const { token } = useAuthStore();
   const location = useLocation();
-
   const isHome = location.pathname === "/";
 
   return (
@@ -21,14 +20,11 @@ export default function Navbar() {
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-300/30 bg-cyan-400/15">
             <MapPinned className="h-6 w-6 text-cyan-300" />
           </div>
-
           <div>
             <h1 className="text-xl font-extrabold text-white">
-              Fix<span className="text-cyan-300">My</span>Street
+              Street<span className="text-cyan-300">Fix</span>
             </h1>
-            <p className="text-xs text-slate-400">
-              Civic Transparency Platform
-            </p>
+            <p className="text-xs text-slate-400">Civic Transparency Platform</p>
           </div>
         </Link>
 
@@ -41,7 +37,6 @@ export default function Navbar() {
               >
                 Login
               </Link>
-
               <Link
                 to="/auth"
                 className="rounded-xl bg-cyan-400 px-5 py-2.5 font-semibold text-slate-950"

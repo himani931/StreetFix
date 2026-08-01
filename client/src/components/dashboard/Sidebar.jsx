@@ -22,43 +22,11 @@ export default function Sidebar({ onReportClick }) {
   };
 
   const menu = [
-    {
-      icon: LayoutDashboard,
-      label: "Dashboard",
-      action: () => {
-        navigate("/dashboard");
-        scrollTo("section-stats");
-      },
-    },
-    {
-      icon: Trophy,
-      label: "Leaderboard",
-      action: () => navigate("/leaderboard"),
-    },
-    {
-      icon: BarChart3,
-      label: "Analytics",
-      action: () => {
-        navigate("/dashboard");
-        setTimeout(() => scrollTo("section-analytics"), 100);
-      },
-    },
-    {
-      icon: MapPinned,
-      label: "Report Issue",
-      action: () => {
-        if (onReportClick) onReportClick();
-        else if (window.__streetfix_openReport) window.__streetfix_openReport();
-      },
-    },
-    {
-      icon: ClipboardList,
-      label: "My Complaints",
-      action: () => {
-        navigate("/dashboard");
-        setTimeout(() => scrollTo("section-complaints"), 100);
-      },
-    },
+    { icon: LayoutDashboard, label: "Dashboard", action: () => { navigate("/dashboard"); scrollTo("section-stats"); } },
+    { icon: Trophy, label: "Leaderboard", action: () => navigate("/leaderboard") },
+    { icon: BarChart3, label: "Analytics", action: () => { navigate("/dashboard"); setTimeout(() => scrollTo("section-analytics"), 100); } },
+    { icon: MapPinned, label: "Report Issue", action: () => { if (onReportClick) onReportClick(); else if (window.__streetfix_openReport) window.__streetfix_openReport(); } },
+    { icon: ClipboardList, label: "My Complaints", action: () => { navigate("/dashboard"); setTimeout(() => scrollTo("section-complaints"), 100); } },
     { icon: Settings, label: "Settings", action: () => navigate("/dashboard") },
   ];
 

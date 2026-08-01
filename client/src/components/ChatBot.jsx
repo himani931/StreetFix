@@ -1,21 +1,12 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  MessageCircle,
-  X,
-  Send,
-  Mic,
-  MicOff,
-  Bot,
-  User,
-  Volume2,
-} from "lucide-react";
+import { MessageCircle, X, Send, Mic, MicOff, Bot, User, Volume2 } from "lucide-react";
 import api from "../lib/axios";
 
 const INITIAL_MESSAGES = [
   {
     role: "bot",
-    text: 'Hi! 👋 I\'m StreetFix AI Assistant. I can help you report issues, track complaints, and navigate the platform. Try saying **"help"** or ask me anything!',
+    text: "Hi! 👋 I'm StreetFix AI Assistant. I can help you report issues, track complaints, and navigate the platform. Try saying **\"help\"** or ask me anything!",
     time: new Date(),
   },
 ];
@@ -36,12 +27,9 @@ export default function ChatBot() {
 
   // Voice recognition setup
   const startListening = () => {
-    const SpeechRecognition =
-      window.SpeechRecognition || window.webkitSpeechRecognition;
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      addBotMessage(
-        "Sorry, your browser doesn't support voice input. Try Chrome or Edge.",
-      );
+      addBotMessage("Sorry, your browser doesn't support voice input. Try Chrome or Edge.");
       return;
     }
     const recognition = new SpeechRecognition();
@@ -93,10 +81,7 @@ export default function ChatBot() {
     const msg = text || input;
     if (!msg.trim()) return;
 
-    setMessages((prev) => [
-      ...prev,
-      { role: "user", text: msg, time: new Date() },
-    ]);
+    setMessages((prev) => [...prev, { role: "user", text: msg, time: new Date() }]);
     setInput("");
     setLoading(true);
 
@@ -124,15 +109,9 @@ export default function ChatBot() {
   const renderText = (text) => {
     return text.split("\n").map((line, i) => {
       let formatted = line
-        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-        .replace(/\*(.*?)\*/g, "<em>$1</em>");
-      return (
-        <p
-          key={i}
-          className="mb-1"
-          dangerouslySetInnerHTML={{ __html: formatted }}
-        />
-      );
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>');
+      return <p key={i} className="mb-1" dangerouslySetInnerHTML={{ __html: formatted }} />;
     });
   };
 
@@ -171,27 +150,17 @@ export default function ChatBot() {
                   <Bot size={18} className="text-indigo-400" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-white">
-                    StreetFix AI
-                  </p>
-                  <p className="text-[10px] text-green-400">
-                    ● Online • Voice enabled
-                  </p>
+                  <p className="text-sm font-semibold text-white">StreetFix AI</p>
+                  <p className="text-[10px] text-green-400">● Online • Voice enabled</p>
                 </div>
               </div>
               <div className="flex items-center gap-1">
                 {speaking ? (
-                  <button
-                    onClick={stopSpeaking}
-                    className="p-1.5 rounded-lg hover:bg-slate-700/50 text-orange-400"
-                  >
+                  <button onClick={stopSpeaking} className="p-1.5 rounded-lg hover:bg-slate-700/50 text-orange-400">
                     <Volume2 size={16} />
                   </button>
                 ) : null}
-                <button
-                  onClick={() => setOpen(false)}
-                  className="p-1.5 rounded-lg hover:bg-slate-700/50 text-slate-400 hover:text-white"
-                >
+                <button onClick={() => setOpen(false)} className="p-1.5 rounded-lg hover:bg-slate-700/50 text-slate-400 hover:text-white">
                   <X size={16} />
                 </button>
               </div>
@@ -228,28 +197,15 @@ export default function ChatBot() {
                 </motion.div>
               ))}
               {loading && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="flex gap-2"
-                >
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-2">
                   <div className="w-6 h-6 rounded-full bg-indigo-500/20 flex items-center justify-center shrink-0">
                     <Bot size={12} className="text-indigo-400" />
                   </div>
                   <div className="bg-slate-800 border border-slate-700/50 rounded-xl px-4 py-2">
                     <div className="flex gap-1">
-                      <span
-                        className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce"
-                        style={{ animationDelay: "0ms" }}
-                      />
-                      <span
-                        className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce"
-                        style={{ animationDelay: "150ms" }}
-                      />
-                      <span
-                        className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce"
-                        style={{ animationDelay: "300ms" }}
-                      />
+                      <span className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
+                      <span className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
+                      <span className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
                     </div>
                   </div>
                 </motion.div>
@@ -259,12 +215,7 @@ export default function ChatBot() {
 
             {/* Quick Actions */}
             <div className="px-3 pb-2 flex gap-1.5 flex-wrap">
-              {[
-                "How to report?",
-                "Track status",
-                "Leaderboard",
-                "Voice help",
-              ].map((q) => (
+              {["How to report?", "Track status", "Leaderboard", "Voice help"].map((q) => (
                 <button
                   key={q}
                   onClick={() => sendMessage(q)}

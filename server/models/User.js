@@ -1,24 +1,19 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
+const bcrypt = require("bcryptjs");
 
 const userSchema = new mongoose.Schema(
   {
-    googleId: {
-      type: String,
-      sparse: true,
-      unique: true,
-    },
+    googleId: String,
 
     name: {
       type: String,
       required: true,
-      trim: true,
     },
 
     email: {
       type: String,
       required: true,
       unique: true,
-      lowercase: true,
     },
 
     password: {
@@ -33,31 +28,29 @@ const userSchema = new mongoose.Schema(
 
     role: {
       type: String,
-      enum: ["citizen", "officer", "contractor", "admin"],
+      enum: ["citizen", "authority", "admin"],
       default: "citizen",
-    },
-
-    isOnboarded: {
-      type: Boolean,
-      default: false,
     },
 
     ward: {
       type: String,
       default: "",
     },
-
-    department: {
-      type: String,
-      default: "",
-    },
-
-    trustScore: {
-      type: Number,
-      default: 100,
-    },
   },
-  { timestamps: true },
+  { timestamps: true }
 );
 
-export default mongoose.model("User", userSchema);
+userSchema.pre("save", async function (next) {
+  if (!this.password) return next();
+  if (!this.isModified("password")) return next();
+
+  this.password = await bcrypt.hash(this.password, 10);
+  next();
+});
+
+userSchema.methods.comparePassword = async function (password) {
+  if (!this.password) return false;
+  return bcrypt.compare(password, this.password);
+};
+
+module.exports = mongoose.model("User", userSchema);

@@ -14,7 +14,8 @@ import ReportIssueModal from "./ReportIssueModal";
 const createIcon = (color) =>
   new L.Icon({
     iconUrl: `https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-${color}.png`,
-    shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+    shadowUrl:
+      "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
     iconSize: [25, 41],
     iconAnchor: [12, 41],
   });
@@ -103,10 +104,15 @@ export default function LiveMap() {
                   }}
                 />
 
-                <Marker position={[lat, lng]} icon={getIcon(severity)}>
+                <Marker
+                  position={[lat, lng]}
+                  icon={getIcon(severity)}
+                >
                   <Popup>
                     <div className="w-[220px]">
-                      <h3 className="font-bold text-lg">{item.title}</h3>
+                      <h3 className="font-bold text-lg">
+                        {item.title}
+                      </h3>
 
                       <p className="capitalize mt-1">
                         {item.category.replace("_", " ")}

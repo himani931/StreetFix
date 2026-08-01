@@ -10,7 +10,12 @@ import {
   Brain,
 } from "lucide-react";
 
-export default function ReportIssueModal({ open, onClose, position, refresh }) {
+export default function ReportIssueModal({
+  open,
+  onClose,
+  position,
+  refresh,
+}) {
   const [loading, setLoading] = useState(false);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiResult, setAiResult] = useState(null);
@@ -57,7 +62,7 @@ export default function ReportIssueModal({ open, onClose, position, refresh }) {
       }));
 
       toast.success(
-        `AI detected ${res.data.category} (${res.data.confidence}%)`,
+        `AI detected ${res.data.category} (${res.data.confidence}%)`
       );
     } catch {
       toast.error("AI detection failed");
@@ -70,7 +75,8 @@ export default function ReportIssueModal({ open, onClose, position, refresh }) {
 
   const startVoiceInput = (field) => {
     const SpeechRecognition =
-      window.SpeechRecognition || window.webkitSpeechRecognition;
+      window.SpeechRecognition ||
+      window.webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
       toast.error("Voice input not supported");
@@ -92,7 +98,11 @@ export default function ReportIssueModal({ open, onClose, position, refresh }) {
     recognition.onresult = (event) => {
       let transcript = "";
 
-      for (let i = event.resultIndex; i < event.results.length; i++) {
+      for (
+        let i = event.resultIndex;
+        i < event.results.length;
+        i++
+      ) {
         transcript += event.results[i][0].transcript;
       }
 
@@ -141,7 +151,10 @@ export default function ReportIssueModal({ open, onClose, position, refresh }) {
 
         location: {
           type: "Point",
-          coordinates: [position?.lng || 77.209, position?.lat || 28.6139],
+          coordinates: [
+            position?.lng || 77.209,
+            position?.lat || 28.6139,
+          ],
           address: "Pinned on map",
         },
 
@@ -164,7 +177,9 @@ export default function ReportIssueModal({ open, onClose, position, refresh }) {
       refresh();
       onClose();
     } catch (err) {
-      toast.error(err?.response?.data?.message || "Submission failed");
+      toast.error(
+        err?.response?.data?.message || "Submission failed"
+      );
     } finally {
       setLoading(false);
     }
@@ -173,13 +188,18 @@ export default function ReportIssueModal({ open, onClose, position, refresh }) {
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/80 p-6">
       <div className="glass max-h-[90vh] w-full max-w-2xl overflow-auto rounded-[34px] p-8 text-white">
-        <h2 className="mb-6 text-3xl font-black">Report Civic Issue</h2>
+        <h2 className="mb-6 text-3xl font-black">
+          Report Civic Issue
+        </h2>
 
         {/* upload */}
         <label className="mb-5 flex h-48 cursor-pointer flex-col items-center justify-center rounded-[28px] border-2 border-dashed border-cyan-300/20 bg-white/5 hover:border-cyan-300/50">
           {aiLoading ? (
             <div className="flex flex-col items-center gap-2">
-              <Brain size={40} className="animate-pulse text-cyan-300" />
+              <Brain
+                size={40}
+                className="animate-pulse text-cyan-300"
+              />
               <p>AI analyzing...</p>
             </div>
           ) : preview ? (
@@ -189,8 +209,13 @@ export default function ReportIssueModal({ open, onClose, position, refresh }) {
             />
           ) : (
             <>
-              <UploadCloud size={40} className="text-cyan-300" />
-              <p className="mt-3 text-slate-400">Upload image</p>
+              <UploadCloud
+                size={40}
+                className="text-cyan-300"
+              />
+              <p className="mt-3 text-slate-400">
+                Upload image
+              </p>
             </>
           )}
 
@@ -198,7 +223,9 @@ export default function ReportIssueModal({ open, onClose, position, refresh }) {
             hidden
             type="file"
             accept="image/*"
-            onChange={(e) => handleImageUpload(e.target.files[0])}
+            onChange={(e) =>
+              handleImageUpload(e.target.files[0])
+            }
           />
         </label>
 
@@ -238,7 +265,12 @@ export default function ReportIssueModal({ open, onClose, position, refresh }) {
             }
             className="absolute right-3 top-1/2 -translate-y-1/2"
           >
-            {isListening && voiceField === "title" ? <MicOff /> : <Mic />}
+            {isListening &&
+            voiceField === "title" ? (
+              <MicOff />
+            ) : (
+              <Mic />
+            )}
           </button>
         </div>
 
@@ -259,13 +291,19 @@ export default function ReportIssueModal({ open, onClose, position, refresh }) {
 
           <button
             onClick={() =>
-              isListening && voiceField === "description"
+              isListening &&
+              voiceField === "description"
                 ? stopVoiceInput()
                 : startVoiceInput("description")
             }
             className="absolute right-3 top-4"
           >
-            {isListening && voiceField === "description" ? <MicOff /> : <Mic />}
+            {isListening &&
+            voiceField === "description" ? (
+              <MicOff />
+            ) : (
+              <Mic />
+            )}
           </button>
         </div>
 
@@ -336,7 +374,12 @@ export default function ReportIssueModal({ open, onClose, position, refresh }) {
             disabled={loading}
             className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-cyan-400 py-4 font-bold text-black"
           >
-            {loading && <Loader2 size={18} className="animate-spin" />}
+            {loading && (
+              <Loader2
+                size={18}
+                className="animate-spin"
+              />
+            )}
             Submit Report
           </button>
         </div>

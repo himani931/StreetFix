@@ -1,5 +1,70 @@
+// import { create } from "zustand";
+// import api from "../lib/axios";
+
+// const useAuthStore = create((set, get) => ({
+//   user: null,
+//   token: localStorage.getItem("token") || null,
+//   loading: false,
+
+//   setToken: (token) => {
+//     if (token) localStorage.setItem("token", token);
+//     else localStorage.removeItem("token");
+//     set({ token });
+//   },
+
+//   fetchUser: async () => {
+//     try {
+//       const token = get().token || localStorage.getItem("token");
+//       if (!token) return null;
+//       const res = await api.get("/api/auth/me", {
+//         headers: { Authorization: `Bearer ${token}` },
+//       });
+//       set({ user: res.data, token });
+//       return res.data;
+//     } catch {
+//       localStorage.removeItem("token");
+//       set({ user: null, token: null });
+//       return null;
+//     }
+//   },
+
+//   login: async (email, password) => {
+//     set({ loading: true });
+//     try {
+//       const res = await api.post("/api/auth/login", { email, password });
+//       localStorage.setItem("token", res.data.token);
+//       set({ token: res.data.token, user: res.data.user, loading: false });
+//       return res.data;
+//     } catch (err) {
+//       set({ loading: false });
+//       throw err;
+//     }
+//   },
+
+//   register: async (payload) => {
+//     set({ loading: true });
+//     try {
+//       const res = await api.post("/api/auth/register", payload);
+//       localStorage.setItem("token", res.data.token);
+//       set({ token: res.data.token, user: res.data.user, loading: false });
+//       return res.data;
+//     } catch (err) {
+//       set({ loading: false });
+//       throw err;
+//     }
+//   },
+
+//   logout: () => {
+//     localStorage.removeItem("token");
+//     set({ user: null, token: null });
+//   },
+// }));
+
+// export default useAuthStore;
 import { create } from "zustand";
-import api from "../lib/axios";
+import axios from "axios";
+
+const API = import.meta.env.VITE_API_URL || "https://streetfix-main.onrender.com";
 
 const useAuthStore = create((set, get) => ({
   user: null,
@@ -7,41 +72,32 @@ const useAuthStore = create((set, get) => ({
   loading: false,
 
   setToken: (token) => {
-    if (token) localStorage.setItem("token", token);
-    else localStorage.removeItem("token");
-
+    localStorage.setItem("token", token);
     set({ token });
   },
 
-  setUser: (user) => set({ user }),
+  setUser: (user) => {
+    set({ user });
+  },
 
-  fetchUser: async () => {
+  register: async (formData) => {
+    set({ loading: true });
+
     try {
-      const token = get().token || localStorage.getItem("token");
+      const res = await axios.post(`${API}/api/auth/register`, formData);
 
-      if (!token) return null;
-
-      const res = await api.get("/api/auth/me", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      localStorage.setItem("token", res.data.token);
 
       set({
         user: res.data.user,
-        token,
+        token: res.data.token,
+        loading: false,
       });
 
-      return res.data.user;
+      return res.data;
     } catch (err) {
-      localStorage.removeItem("token");
-
-      set({
-        user: null,
-        token: null,
-      });
-
-      return null;
+      set({ loading: false });
+      throw err;
     }
   },
 
@@ -49,7 +105,7 @@ const useAuthStore = create((set, get) => ({
     set({ loading: true });
 
     try {
-      const res = await api.post("/api/auth/login", {
+      const res = await axios.post(`${API}/api/auth/login`, {
         email,
         password,
       });
@@ -57,8 +113,8 @@ const useAuthStore = create((set, get) => ({
       localStorage.setItem("token", res.data.token);
 
       set({
-        token: res.data.token,
         user: res.data.user,
+        token: res.data.token,
         loading: false,
       });
 
@@ -69,24 +125,28 @@ const useAuthStore = create((set, get) => ({
     }
   },
 
-  register: async (payload) => {
-    set({ loading: true });
+  fetchUser: async () => {
+    const token = get().token;
+
+    if (!token) return;
 
     try {
-      const res = await api.post("/api/auth/register", payload);
-
-      localStorage.setItem("token", res.data.token);
-
-      set({
-        token: res.data.token,
-        user: res.data.user,
-        loading: false,
+      const res = await axios.get(`${API}/api/auth/me`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       });
 
-      return res.data;
-    } catch (err) {
-      set({ loading: false });
-      throw err;
+      set({
+        user: res.data,
+      });
+    } catch {
+      localStorage.removeItem("token");
+
+      set({
+        user: null,
+        token: null,
+      });
     }
   },
 

@@ -41,20 +41,17 @@ export default function Stats() {
         >
           {stats.map((stat, index) => {
             const Icon = stat.icon;
-
             return (
               <div
                 key={index}
-                className="glass glow rounded-[28px] p-6 transition hover:-translate-y-2"
+                className="glass rounded-[28px] p-6 transition hover:-translate-y-2"
               >
                 <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/5">
                   <Icon className={`h-7 w-7 ${stat.color}`} />
                 </div>
-
                 <h3 className={`text-3xl font-black ${stat.color}`}>
                   {stat.value}
                 </h3>
-
                 <p className="mt-2 text-slate-400">{stat.label}</p>
               </div>
             );

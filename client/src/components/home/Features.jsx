@@ -57,7 +57,6 @@ export default function Features() {
   return (
     <section className="px-6 pb-28 lg:px-12">
       <div className="mx-auto max-w-7xl">
-        {/* heading */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -67,23 +66,19 @@ export default function Features() {
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300">
             PLATFORM CAPABILITIES
           </p>
-
           <h2 className="text-4xl font-black lg:text-5xl">
             Built for
             <span className="block text-cyan-300">Modern Governance</span>
           </h2>
-
           <p className="mx-auto mt-5 max-w-2xl text-slate-400">
             Advanced civic intelligence tools that make reporting, resolving,
             and verifying infrastructure issues seamless.
           </p>
         </motion.div>
 
-        {/* cards */}
         <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-3">
           {features.map((feature, index) => {
             const Icon = feature.icon;
-
             return (
               <motion.div
                 key={index}
@@ -91,18 +86,15 @@ export default function Features() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 }}
-                className="glass glow group rounded-[32px] p-7 transition hover:-translate-y-2"
+                className="glass group rounded-[32px] p-7 transition hover:-translate-y-2"
               >
                 <div
                   className={`mb-6 flex h-16 w-16 items-center justify-center rounded-3xl ${feature.glow}`}
                 >
                   <Icon className={`h-8 w-8 ${feature.color}`} />
                 </div>
-
                 <h3 className="mb-4 text-xl font-bold">{feature.title}</h3>
-
                 <p className="leading-8 text-slate-400">{feature.desc}</p>
-
                 <div className="mt-6 h-[2px] w-0 bg-cyan-300 transition-all duration-500 group-hover:w-full" />
               </motion.div>
             );

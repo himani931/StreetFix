@@ -29,9 +29,7 @@ export default function LeaderboardPanel() {
               <span className="text-sm font-bold text-slate-400">#{i + 1}</span>
               <div>
                 <p className="font-semibold text-sm">{w.name}</p>
-                <p className="text-xs text-slate-500">
-                  {w.resolved}/{w.total} resolved
-                </p>
+                <p className="text-xs text-slate-500">{w.resolved}/{w.total} resolved</p>
               </div>
             </div>
             <div className="flex items-center gap-2">

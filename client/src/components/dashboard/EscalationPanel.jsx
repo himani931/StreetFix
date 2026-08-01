@@ -6,10 +6,7 @@ export default function EscalationPanel() {
   const [data, setData] = useState(null);
 
   useEffect(() => {
-    api
-      .get("/api/escalation/status")
-      .then((res) => setData(res.data))
-      .catch(() => {});
+    api.get("/api/escalation/status").then((res) => setData(res.data)).catch(() => {});
   }, []);
 
   if (!data) return null;
@@ -23,9 +20,7 @@ export default function EscalationPanel() {
 
       <div className="mb-4 grid grid-cols-2 gap-3">
         <div className="rounded-2xl bg-red-500/10 p-4 text-center">
-          <h4 className="text-2xl font-black text-red-300">
-            {data.totalEscalated}
-          </h4>
+          <h4 className="text-2xl font-black text-red-300">{data.totalEscalated}</h4>
           <p className="text-xs text-slate-400">Escalated</p>
         </div>
         <div className="rounded-2xl bg-orange-500/10 p-4 text-center">
@@ -41,9 +36,7 @@ export default function EscalationPanel() {
 
       {data.escalatedReports.length > 0 && (
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-red-300">
-            Escalated Issues:
-          </p>
+          <p className="text-sm font-semibold text-red-300">Escalated Issues:</p>
           {data.escalatedReports.slice(0, 3).map((r) => (
             <div key={r._id} className="rounded-2xl bg-red-500/10 p-3">
               <p className="font-semibold text-sm">{r.title}</p>
@@ -58,17 +51,13 @@ export default function EscalationPanel() {
 
       {data.atRiskReports.length > 0 && (
         <div className="mt-4 space-y-3">
-          <p className="text-sm font-semibold text-orange-300">
-            At Risk (escalating soon):
-          </p>
+          <p className="text-sm font-semibold text-orange-300">At Risk (escalating soon):</p>
           {data.atRiskReports.slice(0, 3).map((r) => (
             <div key={r._id} className="rounded-2xl bg-orange-500/10 p-3">
               <p className="font-semibold text-sm">{r.title}</p>
               <div className="mt-1 flex items-center gap-2 text-xs text-slate-400">
                 <Clock3 size={12} className="text-orange-300" />
-                {r.daysRemaining > 0
-                  ? `${r.daysRemaining} days left`
-                  : "Escalating..."}
+                {r.daysRemaining > 0 ? `${r.daysRemaining} days left` : "Escalating..."}
               </div>
             </div>
           ))}

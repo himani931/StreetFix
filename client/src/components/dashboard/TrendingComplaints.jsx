@@ -10,7 +10,7 @@ export default function TrendingComplaints() {
     try {
       const res = await api.get("/api/reports");
       const sorted = (res.data.reports || []).sort(
-        (a, b) => (b.upvotes?.length || 0) - (a.upvotes?.length || 0),
+        (a, b) => (b.upvotes?.length || 0) - (a.upvotes?.length || 0)
       );
       setData(sorted.slice(0, 5));
     } catch {

@@ -5,10 +5,7 @@ export default function AnalyticsPanel() {
   const [stats, setStats] = useState(null);
 
   useEffect(() => {
-    api
-      .get("/api/stats")
-      .then((res) => setStats(res.data))
-      .catch(() => {});
+    api.get("/api/stats").then((res) => setStats(res.data)).catch(() => {});
   }, []);
 
   if (!stats) return null;

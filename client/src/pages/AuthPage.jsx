@@ -42,22 +42,20 @@ export default function AuthPage() {
             <div className="mb-10 grid grid-cols-2 rounded-2xl bg-white/5 p-1">
               <button
                 onClick={() => setMode("login")}
-                className={`rounded-2xl py-3 font-semibold transition ${
-                  mode === "login"
-                    ? "bg-cyan-400 text-slate-950"
-                    : "text-slate-300"
-                }`}
+                className={`rounded-2xl py-3 font-semibold transition ${mode === "login"
+                  ? "bg-cyan-400 text-slate-950"
+                  : "text-slate-300"
+                  }`}
               >
                 Login
               </button>
 
               <button
                 onClick={() => setMode("register")}
-                className={`rounded-2xl py-3 font-semibold transition ${
-                  mode === "register"
-                    ? "bg-cyan-400 text-slate-950"
-                    : "text-slate-300"
-                }`}
+                className={`rounded-2xl py-3 font-semibold transition ${mode === "register"
+                  ? "bg-cyan-400 text-slate-950"
+                  : "text-slate-300"
+                  }`}
               >
                 Register
               </button>
@@ -95,7 +93,8 @@ function Input({ icon: Icon, type = "text", placeholder, value, onChange }) {
 
 function GoogleButton() {
   const googleLogin = () => {
-    window.location.href = "http://localhost:5000/api/auth/google";
+    window.location.href =
+  "https://streetfix-main.onrender.com/api/auth/google";
   };
 
   return (

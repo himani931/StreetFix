@@ -1,47 +1,51 @@
-import dotenv from "dotenv";
-dotenv.config();
-
-import passport from "passport";
-import { Strategy as GoogleStrategy } from "passport-google-oauth20";
-import User from "../models/User.js";
-
-console.log("GOOGLE_CLIENT_ID =", process.env.GOOGLE_CLIENT_ID);
+const passport = require("passport");
+const GoogleStrategy = require("passport-google-oauth20").Strategy;
+const User = require("../models/User");
 
 passport.use(
-  new GoogleStrategy(
-    {
-      clientID: process.env.GOOGLE_CLIENT_ID,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-      callbackURL: `${process.env.SERVER_URL}/api/auth/google/callback`,
-    },
-    async (_accessToken, _refreshToken, profile, done) => {
-      try {
-        let user = await User.findOne({
-          googleId: profile.id,
-        });
+    new GoogleStrategy(
+        {
+            clientID: process.env.GOOGLE_CLIENT_ID,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+            callbackURL: "https://streetfix-main.onrender.com/api/auth/google/callback",
+            passReqToCallback: false,
+        },
+        async (_accessToken, _refreshToken, profile, done) => {
+            try {
+                let user = await User.findOne({
+                    email: profile.emails[0].value,
+                });
 
-        if (!user) {
-          user = await User.create({
-            googleId: profile.id,
-            name: profile.displayName,
-            email: profile.emails?.[0]?.value,
-            avatar: profile.photos?.[0]?.value || "",
-          });
+                if (!user) {
+                    user = await User.create({
+                        name: profile.displayName,
+                        email: profile.emails[0].value,
+                        googleId: profile.id,
+                        avatar: profile.photos?.[0]?.value || "",
+                        role: "citizen",
+                        password: "google_oauth_user",
+                    });
+                }
+
+                done(null, user);
+            } catch (err) {
+                done(err, null);
+            }
         }
-
-        done(null, user);
-      } catch (err) {
-        done(err, null);
-      }
-    },
-  ),
+    )
 );
 
-passport.serializeUser((user, done) => done(null, user.id));
-
-passport.deserializeUser(async (id, done) => {
-  const user = await User.findById(id);
-  done(null, user);
+passport.serializeUser((user, done) => {
+    done(null, user.id);
 });
 
-export default passport;
+passport.deserializeUser(async (id, done) => {
+    try {
+        const user = await User.findById(id);
+        done(null, user);
+    } catch (err) {
+        done(err, null);
+    }
+});
+
+module.exports = passport;
